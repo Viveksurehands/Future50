@@ -1,7 +1,25 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>50 Startup Ideas from 2035</title>
 <style>
+:root {
+  --color-background-primary: #0b0f19;
+  --color-background-secondary: #161f30;
+  --color-text-primary: #f3f4f6;
+  --color-text-secondary: #9ca3af;
+  --color-text-tertiary: #6b7280;
+  --color-border-primary: #3b82f6;
+  --color-border-secondary: #1f2937;
+  --color-border-tertiary: #111827;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  --border-radius-md: 6px;
+  --border-radius-lg: 12px;
+}
+
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--font-sans)}
+body{font-family:var(--font-sans);background-color:var(--color-background-primary);color:var(--color-text-primary);padding:2rem;}
 .nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:0.5px solid var(--color-border-tertiary)}
 .nav button{font-size:12px;padding:5px 14px;border:0.5px solid var(--color-border-secondary);background:transparent;border-radius:var(--border-radius-md);cursor:pointer;color:var(--color-text-secondary);transition:all .15s}
 .nav button:hover{background:var(--color-background-secondary)}
@@ -22,9 +40,9 @@ body{font-family:var(--font-sans)}
 .card-pitch{font-size:13px;color:var(--color-text-secondary);line-height:1.5}
 .card-scores{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .badge{font-size:11px;padding:2px 8px;border-radius:var(--border-radius-md);font-weight:500}
-.badge-novelty{background:#EEEDFE;color:#3C3489}
-.badge-demand{background:#E1F5EE;color:#085041}
-.badge-trend{background:#FAEEDA;color:#633806}
+.badge-novelty{background:#2e2a75;color:#e0ddff}
+.badge-demand{background:#064e3b;color:#d1fae5}
+.badge-trend{background:#78350f;color:#fef3c7}
 .badge-cat{background:var(--color-background-secondary);color:var(--color-text-secondary)}
 .chevron{font-size:16px;color:var(--color-text-tertiary);transition:transform .2s;flex-shrink:0;margin-top:2px}
 .chevron.open{transform:rotate(180deg)}
@@ -77,6 +95,8 @@ body{font-family:var(--font-sans)}
 .tc-chip{font-size:11px;padding:3px 8px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);color:var(--color-text-secondary)}
 @media(max-width:600px){.detail-grid{grid-template-columns:1fr}.stat-row{grid-template-columns:1fr 1fr}.revenue-steps{grid-template-columns:1fr}}
 </style>
+</head>
+<body>
 
 <h2 class="sr-only">50 futurist startup ideas: browse, filter, rank, build, and explore the craziest concepts from 2035</h2>
 
@@ -229,9 +249,9 @@ function showSection(id){
 }
 
 function scoreColor(s){
-  if(s>=9)return'#1D9E75';
-  if(s>=7)return'#BA7517';
-  return'#D85A30';
+  if(s=>9)return'#34d399';
+  if(s=>7)return'#fbbf24';
+  return'#f87171';
 }
 
 function renderIdea(idea,idx){
@@ -305,8 +325,8 @@ function renderRankTable(){
 }
 
 function renderTop10(){
-  const colors=['#534AB7','#1D9E75','#D85A30','#534AB7','#1D9E75','#D85A30','#534AB7','#1D9E75','#D85A30','#534AB7'];
-  const bgColors=['#EEEDFE','#E1F5EE','#FAECE7','#EEEDFE','#E1F5EE','#FAECE7','#EEEDFE','#E1F5EE','#FAECE7','#EEEDFE'];
+  const colors=['#c084fc','#34d399','#fb923c','#c084fc','#34d399','#fb923c','#c084fc','#34d399','#fb923c','#c084fc'];
+  const bgColors=['#2e2a75','#064e3b','#7c2d12','#2e2a75','#064e3b','#7c2d12','#2e2a75','#064e3b','#7c2d12','#2e2a75'];
   const body=document.getElementById('top10Body');
   body.innerHTML=TOP10_IDS.map((id,idx)=>{
     const idea=IDEAS.find(i=>i.id===id);
@@ -363,3 +383,5 @@ renderRankTable();
 renderTop10();
 renderCrazy();
 </script>
+</body>
+</html>
